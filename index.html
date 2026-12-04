@@ -11,45 +11,108 @@
   html, body { margin:0; height:100%; background:#111; color:#D6D6D6; font:13px/1.4 system-ui, sans-serif; }
   body { display:flex; flex-direction:column; }
   header { background:#111; border-bottom:1px solid rgba(255,255,255,.08);
-           padding:12px 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; z-index:5; }
-  h1 { font-size:15px; margin:0 8px 0 0; font-weight:600; }
+           padding:10px 16px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; z-index:5; }
+  h1 { font-size:15px; margin:0 6px 0 0; font-weight:600; cursor:pointer; user-select:none; }
+  h1:hover { color:#fff; }
   input#q { background:#1d1d1d; border:1px solid rgba(255,255,255,.12); border-radius:6px;
-            color:#D6D6D6; padding:7px 10px; width:200px; font:13px system-ui; }
+            color:#D6D6D6; padding:6px 10px; width:210px; font:13px system-ui; }
   input#q:focus { outline:none; border-color:#3D6AFF; }
   select#sort { background:#1d1d1d; border:1px solid rgba(255,255,255,.12); border-radius:6px;
                 color:#D6D6D6; padding:6px 8px; font:13px system-ui; cursor:pointer; }
   select#sort:focus { outline:none; border-color:#3D6AFF; }
   .chip { background:#1d1d1d; border:1px solid rgba(255,255,255,.12); border-radius:999px;
-          padding:5px 12px; cursor:pointer; color:#9A9A9A; user-select:none; }
+          padding:4px 11px; cursor:pointer; color:#9A9A9A; user-select:none; font-size:12.5px; }
+  .chip:hover { color:#D6D6D6; border-color:rgba(255,255,255,.22); }
   .chip.on { color:#fff; border-color:#3D6AFF; background:#1a2340; }
-  #count { margin-left:auto; color:#8C8C8C; }
+  .chip .cnt { opacity:.65; margin-left:4px; font-size:11px; }
+  .hdiv { width:1px; height:20px; background:rgba(255,255,255,.16); margin:0 2px; }
+  #count { margin-left:auto; color:#8C8C8C; font-size:12px; white-space:nowrap; }
   #cols { flex:1; min-height:0; display:flex; }
-  main { flex:1; min-width:0; overflow-y:auto; display:grid; align-content:start;
-         grid-auto-rows:max-content;   /* auto rows + overflow:hidden items collapse to 2px in Chrome */
-         grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); gap:10px; padding:16px; }
+  #left { flex:1; min-width:0; min-height:0; display:flex; flex-direction:column; }
+
+  /* Character roster grid */
+  #grid { flex:1; min-height:0; overflow-y:auto; display:grid; align-content:start;
+          grid-auto-rows:max-content;   /* auto rows + overflow:hidden items collapse to 2px in Chrome */
+          grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; padding:14px 16px; }
+  #grid[hidden] { display:none; }
+
+  /* Character detail view */
+  #detail { flex:1; min-height:0; display:flex; flex-direction:column; }
+  #detail[hidden] { display:none; }
+  .d-head { flex:none; display:flex; align-items:center; gap:12px; padding:10px 16px;
+            background:#151515; border-bottom:1px solid rgba(255,255,255,.08); }
+  .d-back { background:#1f1f1f; border:1px solid rgba(255,255,255,.14); border-radius:6px;
+            color:#D6D6D6; padding:5px 11px; cursor:pointer; font:12.5px system-ui; flex:none; }
+  .d-back:hover { background:#272727; border-color:#3D6AFF; color:#fff; }
+  .d-ava { width:38px; height:38px; border-radius:6px; background:#0d0d0d; border:1px solid rgba(255,255,255,.1);
+           overflow:hidden; display:flex; align-items:center; justify-content:center; flex:none; }
+  .d-ava img { max-width:100%; max-height:100%; display:block; }
+  .d-info { min-width:0; flex:1; }
+  .d-name { font-size:15px; font-weight:600; color:#fff; display:flex; align-items:center; gap:8px; }
+  .d-sub { font-size:11.5px; color:#8C8C8C; margin-top:1px; }
+  .d-tabs { flex:none; display:flex; gap:6px; flex-wrap:wrap; padding:8px 16px;
+            background:#131313; border-bottom:1px solid rgba(255,255,255,.07); }
+  .d-tabs .chip { padding:3px 10px; font-size:12px; }
+  .d-body { flex:1; min-height:0; overflow-y:auto; padding:14px 16px 24px; }
+  .sec { margin-bottom:18px; }
+  .sec:last-child { margin-bottom:0; }
+  .sec-hd { font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:.6px;
+            color:#8C8C8C; margin:0 0 8px; display:flex; align-items:center; gap:8px; }
+  .sec-hd::after { content:""; flex:1; height:1px; background:rgba(255,255,255,.07); }
+  .sec-grid { display:grid; align-content:start; grid-auto-rows:max-content;
+              grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); gap:9px; }
+  .rig-grid { display:grid; align-content:start; grid-auto-rows:max-content;
+              grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:8px; }
+  a.rcard { display:flex; align-items:center; gap:10px; padding:7px 9px;
+            background:#181818; border:1px solid rgba(255,255,255,.08);
+            border-radius:8px; text-decoration:none; color:inherit; min-width:0; }
+  a.rcard:hover { border-color:#3D6AFF; background:#1e1e1e; }
+  a.rcard.sel { border-color:#3D6AFF; background:#1a2340; }
+  .rthumb { width:42px; height:42px; flex:none; border-radius:6px; overflow:hidden;
+            background:#0d0d0d; display:flex; align-items:center; justify-content:center; }
+  .rthumb img { max-width:100%; max-height:100%; display:block; }
+  .rmeta { min-width:0; flex:1; }
+  .rmeta .nm { font-size:12.5px; font-weight:500; }
+  .rmeta .sub { margin-top:3px; }
+
+  /* Cards (shared between roster & character detail) */
   a.card { display:block; background:#181818; border:1px solid rgba(255,255,255,.07);
            border-radius:8px; overflow:hidden; text-decoration:none; color:inherit; }
-  a.card:hover { border-color:#3D6AFF; background:#1d1d1d; }
+  a.card:hover { border-color:#3D6AFF; background:#1e1e1e; }
   a.card.sel { border-color:#3D6AFF; background:#1a2340; }
-  .thumb { height:128px; display:flex; align-items:center; justify-content:center; background:#0d0d0d; }
+  .thumb { height:136px; position:relative; display:flex; align-items:center; justify-content:center; background:#0d0d0d; }
+  .sec-grid .thumb { height:112px; }
   .thumb img { max-width:100%; max-height:100%; display:block; }
-  .letter { font-size:30px; color:#4A4A4A; font-weight:600; }
+  .letter { font-size:28px; color:#4A4A4A; font-weight:600; }
+  .pill { position:absolute; top:6px; right:6px; background:rgba(12,12,16,.82);
+          border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:1px 7px;
+          font-size:10.5px; color:#D6D6D6; font-variant-numeric:tabular-nums; }
+  .pill-skin { position:absolute; top:6px; left:6px; background:rgba(52,18,36,.88);
+               border:1px solid #8f2f5b; border-radius:4px; padding:0 5px;
+               font-size:9.5px; line-height:15px; color:#FF9BC2; text-transform:uppercase; letter-spacing:.3px; }
   .meta { padding:7px 9px; }
-  .nm { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:500; }
-  .sub { color:#8C8C8C; font-size:11px; margin-top:2px; display:flex; gap:6px; align-items:center; }
-  .sub .id { margin-right:auto; }
+  .nm { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:500; font-size:12.5px; }
+  .sub { color:#8C8C8C; font-size:11px; margin-top:2px; display:flex; gap:5px; align-items:center; }
+  .sub .id { margin-right:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .badge { border:1px solid rgba(255,255,255,.14); border-radius:4px; padding:0 5px; font-size:10px;
-           line-height:15px; color:#9A9A9A; text-transform:uppercase; letter-spacing:.3px; }
+           line-height:15px; color:#9A9A9A; text-transform:uppercase; letter-spacing:.3px; flex:none; }
+  .badge.r-playable { color:#93B8FF; border-color:#2f4c8f; background:rgba(61,106,255,.1); }
+  .badge.r-support { color:#7FD4A8; border-color:#2f6f4f; background:rgba(47,111,79,.12); }
+  .badge.r-god { color:#FFE38A; border-color:#8f7a2f; background:rgba(143,122,47,.12); }
+  .badge.r-npc { color:#9FD0FF; border-color:#2f5f8f; background:rgba(47,95,143,.12); }
   .badge.k-cutin { color:#C9A7FF; border-color:#5b3d8f; }
   .badge.k-gacha { color:#FFC96B; border-color:#8f6b2f; }
   .badge.k-event { color:#7FD4A8; border-color:#2f6f4f; }
   .badge.k-npc { color:#9FD0FF; border-color:#2f5f8f; }
   .badge.k-god { color:#FFE38A; border-color:#8f7a2f; }
   .badge.k-skin { color:#FF9BC2; border-color:#8f2f5b; }
-  #subrow { display:none; gap:6px; }
-  #subrow.show { display:flex; border-left:1px solid rgba(255,255,255,.22); margin-left:6px; padding-left:12px; }
-  #rolerow { display:flex; gap:6px; border-left:1px solid rgba(255,255,255,.22); margin-left:6px; padding-left:12px; }
-  #subrow .chip { padding:3px 10px; font-size:12px; }
+  .badge.k-battle { color:#FFA97A; border-color:#8f4e2f; }
+  .empty { grid-column:1 / -1; color:#777; text-align:center; padding:42px 16px; }
+  .empty button { margin-top:10px; background:#1f1f1f; border:1px solid rgba(255,255,255,.16);
+                  border-radius:6px; color:#D6D6D6; padding:5px 12px; cursor:pointer; }
+  .empty button:hover { border-color:#3D6AFF; color:#fff; }
+
+  /* Right preview pane */
   aside { width:46%; min-width:420px; max-width:58%; border-left:1px solid rgba(255,255,255,.08);
           display:flex; flex-direction:column; background:#141414; }
   @media (max-width: 900px) { aside { display:none; } }
@@ -87,150 +150,519 @@
 </head>
 <body>
 <header>
-  <h1>CZN Animation Viewer</h1>
-  <input id="q" placeholder="Search id / name...">
-  <span class="chip on" data-k="all">All</span>
-  <span class="chip" data-k="portrait">Portrait</span>
-  <span class="chip" data-k="model">Model</span>
-  <span class="chip" data-k="battle">Battle</span>
-  <span class="chip" data-k="event">Event</span>
-  <span class="chip" data-k="npc">NPC</span>
-  <span class="chip" data-k="god">God</span>
-  <span class="chip" data-k="skin">Skin</span>
-  <span class="chip" data-k="cutin">Cutin</span>
-  <span class="chip" data-k="gacha">Gacha</span>
-  <span id="rolerow">
-    <span class="chip on" data-r="all">Role: All</span>
-    <span class="chip" data-r="Playable">Playable</span>
-    <span class="chip" data-r="Support">Support</span>
-    <span class="chip" data-r="Other">Other</span>
-  </span>
-  <span id="subrow">
-    <span class="chip on" data-s="all">All</span>
-    <span class="chip" data-s="fhd">FHD</span>
-    <span class="chip" data-s="collapse">Collapse</span>
-    <span class="chip" data-s="ux">UX</span>
-    <span class="chip" data-s="special">Special</span>
-    <span class="chip" data-s="event">NPC Event</span>
-    <span class="chip" data-s="god">God</span>
-    <span class="chip" data-s="art">Art</span>
-  </span>
-  <select id="sort" title="Sort by">
-    <option value="id">Sort: ID</option>
-    <option value="name">Sort: Name</option>
+  <h1 id="homeBtn" title="Back to all characters">CZN Animation Viewer</h1>
+  <input id="q" placeholder="Search character / id / asset...">
+  <span class="chip on" data-r="all">All</span>
+  <span class="chip" data-r="Playable">Playable</span>
+  <span class="chip" data-r="Support">Support</span>
+  <span class="chip" data-r="God">God</span>
+  <span class="chip" data-r="NPC">NPC</span>
+  <span class="chip" data-r="Other">Other</span>
+  <span class="hdiv"></span>
+  <span class="chip" id="skinChip" title="Only characters with shop skins">Has Skin</span>
+  <select id="sort" title="Sort characters">
+    <option value="playable_new">Sort: Playable Newest</option>
+    <option value="id_desc">Sort: Newest ID</option>
+    <option value="id_asc">Sort: Oldest ID</option>
+    <option value="name">Sort: Name (A-Z)</option>
   </select>
   <span id="count"></span>
 </header>
 <div id="cols">
-  <main id="grid"></main>
+  <div id="left">
+    <main id="grid"></main>
+    <section id="detail" hidden>
+      <div class="d-head">
+        <button class="d-back" id="backBtn">&#8592; Characters</button>
+        <div class="d-ava" id="dAva"></div>
+        <div class="d-info">
+          <div class="d-name" id="dName"></div>
+          <div class="d-sub" id="dSub"></div>
+        </div>
+      </div>
+      <div class="d-tabs" id="dTabs"></div>
+      <div class="d-body" id="dBody"></div>
+    </section>
+  </div>
   <aside>
     <div id="sideHead">
       <span id="sideTitle">Preview</span>
       <button id="sideClose" title="Close">&#10005;</button>
     </div>
-    <div id="sideBody"><div id="sideHint">Select an item to preview</div></div>
+    <div id="sideBody"><div id="sideHint">Select a character to browse assets &amp; preview</div></div>
   </aside>
 </div>
 <script>
 "use strict";
-var DATA = [], kind = "all", sub = "all", role = "all";
+var DATA = [], GROUPS = [], GROUP_BY_KEY = {}, GROUP_OF_SLUG = {};
+var role = "all", skinOnly = false;
+var selectedGroup = null, detailTab = "all", rosterScroll = 0;
+var current = null;
 /* Cache-buster for the viewer iframe: GitHub Pages caches viewer.html per-URL
-   for ~10 min, so a session that mixes freshly-opened and previously-visited
-   cards could show mixed builds. One stamp per page load keeps every card in
-   the session on the SAME build (and always the latest one). */
+   for ~10 min, so one stamp per page load keeps every card in the session on
+   the SAME build (and always the latest one). */
 var BUILD = String(Date.now());
-/* Character role by name - derived from pack data: Playable = card+cutin kit,
-   Support = supporter_skill kit, Other = story NPC / misc. */
-var ROLE = {
-  "Adelheid":"Playable", "Alcea":"Support", "Amir":"Playable", "Anika":"Playable", "Arabella":"Playable",
-  "Aria":"Support", "Asteria":"Support", "Beryl":"Playable", "Blackrabbit":"Support", "Briah":"Support",
-  "Carl":"Other", "Cassius":"Playable", "Chizuru":"Playable", "Clara":"Support", "Diana":"Playable",
-  "Eloise":"Support", "Emily":"Support", "Encounter":"Other", "Erica":"Support", "Eunie":"Support",
-  "Fei":"Playable", "Haru":"Playable", "Heidemarie":"Playable", "Hilde":"Playable", "Hugo":"Playable",
-  "Itsuku":"Support", "Ivy":"Support", "Kayron":"Playable", "Khalipe":"Playable", "Kiara":"Support",
-  "Licinia":"Support", "Lilian":"Support", "Louis":"Other", "Lucas":"Playable", "Luke":"Playable",
-  "Magna":"Playable", "Maria":"Other", "Marianne":"Support", "Mei Lin":"Playable", "Mika":"Playable",
-  "Millia":"Other", "Mob":"Other", "Monster":"Other", "Narzya":"Playable", "Nia":"Playable",
-  "Nine":"Playable", "Noel":"Support", "Olga":"Playable", "Orlea":"Playable", "Owen":"Playable",
-  "Peco":"Support", "Rei":"Playable", "Renoa":"Playable", "Rita":"Playable", "Ritochika":"Support",
-  "Ruchet":"Other", "Ruixiang":"Support", "Rynn":"Playable", "Sarah":"Other", "Selena":"Playable",
-  "Sereniel":"Playable", "Solia":"Other", "Sophia":"Support", "Sylvia":"Support", "Tenebria":"Playable",
-  "Tiana":"Support", "Tipera":"Playable", "Trisa":"Playable", "Veronica":"Playable", "Westmacot":"Support",
-  "Yuki":"Playable"
+var GOD_NAMES = { Kyrken:1, Vytor:1, Sekred:1, Caligo:1, Diallos:1, Nihilum:1 };
+var ROLE_ORDER = { Playable:0, Support:1, God:2, NPC:3, Other:4 };
+var CAT_ORDER = {
+  portrait:0, skin:1, model:2, battle:3, event:4, god:5, npc:6,
+  cutin:7, gacha:8, art:9
 };
+var CAT_LABELS = {
+  portrait: "Portrait", skin: "Skin", model: "Model", battle: "Battle",
+  event: "Intimacy Event", god: "God", npc: "NPC", cutin: "Cutin",
+  gacha: "Gacha", art: "Art"
+};
+var CAT_TAB_LABELS = {
+  portrait: "Portrait", skin: "Skin", model: "Model", battle: "Battle",
+  event: "Event", god: "God", npc: "NPC", cutin: "Cutin",
+  gacha: "Gacha", art: "Art"
+};
+
 var grid = document.getElementById("grid");
+var detailEl = document.getElementById("detail");
+var dAva = document.getElementById("dAva");
+var dName = document.getElementById("dName");
+var dSub = document.getElementById("dSub");
+var dTabs = document.getElementById("dTabs");
+var dBody = document.getElementById("dBody");
 var countEl = document.getElementById("count");
 var q = document.getElementById("q");
 var sideBody = document.getElementById("sideBody");
 var sideTitle = document.getElementById("sideTitle");
-var subrow = document.getElementById("subrow");
 var sortEl = document.getElementById("sort");
-var current = null;
-var sortMode = localStorage.getItem("czn_sort") || "id";
+var skinChip = document.getElementById("skinChip");
+var sortMode = localStorage.getItem("czn_sort_v2") || "playable_new";
+if (!sortEl.querySelector('option[value="' + sortMode + '"]')) sortMode = "playable_new";
 sortEl.value = sortMode;
 
-function label(r) {
-  return r.name || (r.id ? "ID " + r.id : r.slug.replace(/_/g, " "));
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function titleize(s) {
+  return String(s || "").replace(/_/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }).trim();
+}
+function isRig(r) {
+  return r.kind === "portrait" || r.kind === "model" || r.kind === "battle" ||
+         r.kind === "event" || r.kind === "skin" || r.kind === "npc" || r.kind === "god";
 }
 function href(r) {
-  return r.kind === "portrait" || r.kind === "model" || r.kind === "battle" || r.kind === "event" || r.kind === "skin" || r.kind === "npc" || r.kind === "god"
-    ? "viewer.html?m=rigs/" + r.slug + "&b=" + BUILD
-    : "cutins/" + r.slug + ".webp";
+  return isRig(r) ? "viewer.html?m=rigs/" + r.slug + "&b=" + BUILD : "cutins/" + r.slug + ".webp";
 }
-function idNum(r) {
-  var m = String(r.id).match(/\d+/);
-  return m ? parseInt(m[0], 10) : 1e9;   /* id-less entries (gacha/specials) sort last */
+function itemCat(r) {
+  if (r.kind === "cutin") {
+    if (r.subtype === "art") return "art";
+    if (r.subtype === "god") return "god";
+    if (r.subtype === "event") return "npc";
+    return "cutin";
+  }
+  return r.kind;
 }
-/* Default order: numeric id, so a character's rigs + cutins land together. */
-function orderRows(rows) {
-  var c = rows.slice();
-  if (sortMode === "name") {
+function groupKeyOf(r) {
+  var nm = r.name || "";
+  var rid = String(r.id || "");
+  var m = rid.match(/^(\d+)/);
+  if (GOD_NAMES[nm]) return "god:" + nm.toLowerCase();
+  if (nm === "Eve" || nm === "Chaos Religion") return "npc:" + nm.toLowerCase().replace(/\s+/g, "_");
+  if (r.kind === "gacha") return "gacha:all";
+  if (m) return "id:" + m[1];
+  if (r.kind === "npc") return "npc:" + r.slug;
+  return "misc:" + r.slug;
+}
+function assetRank(r) {
+  var c = itemCat(r);
+  var base = (CAT_ORDER[c] != null ? CAT_ORDER[c] : 99) * 1000;
+  var s = r.slug;
+  if (c === "portrait") {
+    if (/^portrait_\d+$/.test(s)) return base + 1;
+    if (/_front$/.test(s)) return base + 2;
+    return base + 10;
+  }
+  if (c === "skin") return base + (r.subtype === "portrait" ? 1 : 2);
+  if (c === "god" || c === "npc") return base + (isRig(r) ? 1 : /rare_illust/.test(s) ? 2 : 5);
+  if (c === "cutin") {
+    var st = { fhd:1, ux:2, collapse:3, special:4 };
+    return base + (st[r.subtype] || 9);
+  }
+  if (c === "art") {
+    if (s.indexOf("collapse_illu_") === 0) return base + 1;
+    if (s.indexOf("ci_start_") === 0) return base + 2;
+    if (s.indexOf("ci_unique_") === 0) return base + 3;
+    if (s.indexOf("ci_collapse_") === 0) return base + 4;
+    if (s.indexOf("limit_unique_") === 0) return base + 5;
+    if (s.indexOf("limit_collapse_") === 0) return base + 6;
+  }
+  return base + 50;
+}
+function assetLabel(r) {
+  var s = r.slug;
+  if (r.kind === "portrait") {
+    if (/^portrait_\d+$/.test(s)) return "Portrait · Base";
+    if (/_front$/.test(s)) return "Portrait · Front";
+    var pm = s.match(/^portrait_\d+_(.+)$/);
+    return pm ? "Portrait · " + titleize(pm[1]) : "Portrait";
+  }
+  if (r.kind === "skin") {
+    var sm = s.match(/_(\d+)$/);
+    var v = sm ? sm[1] : "01";
+    return "Skin " + v + (r.subtype === "portrait" ? " · Portrait" : " · Model");
+  }
+  if (r.kind === "model") return "Model · Base";
+  if (r.kind === "battle") return "Battle Ready";
+  if (r.kind === "event") return "Intimacy Event";
+  if (r.kind === "god") return "Live Rig";
+  if (r.kind === "npc") return "Live Rig";
+  if (r.kind === "gacha") return titleize(s.replace(/^czn_gacha_/, ""));
+  if (r.kind === "cutin") {
+    if (r.subtype === "fhd") return "Burst Cutin (FHD)";
+    if (r.subtype === "collapse") return "Collapse Cutin";
+    if (r.subtype === "ux") return "Burst Cutin (UX)";
+    if (r.subtype === "special") return titleize(s);
+    if (r.subtype === "event") return titleize(s.replace(/^event_/, ""));
+    if (r.subtype === "god") return titleize(s.replace(/^god_/, ""));
+    if (r.subtype === "art") {
+      var m;
+      if ((m = s.match(/^collapse_illu_collapse_\d+_(\d+)$/))) return "Collapse CG " + m[1];
+      if ((m = s.match(/^ci_start_\d+_(\d+)$/))) return "Card Start " + m[1];
+      if ((m = s.match(/^ci_unique_\d+_(\d+)$/))) return "Card Unique " + m[1];
+      if ((m = s.match(/^ci_collapse_2_\d+(?:_(\d+))?$/))) return "Card Collapse II" + (m[1] ? " " + m[1] : "");
+      if ((m = s.match(/^ci_collapse_\d+_(\d+)$/))) return "Card Collapse " + m[1];
+      if ((m = s.match(/^limit_unique_\d+_(\d+)$/))) return "Limit Unique " + m[1];
+      if ((m = s.match(/^limit_collapse_\d+_(\d+)$/))) return "Limit Collapse " + m[1];
+    }
+  }
+  return titleize(s);
+}
+function primaryItem(g) {
+  var items = g.items;
+  for (var i = 0; i < items.length; i++) if (items[i].kind === "portrait") return items[i];
+  for (var j = 0; j < items.length; j++) if (items[j].kind === "skin" && items[j].subtype === "portrait") return items[j];
+  for (var k = 0; k < items.length; k++) if (isRig(items[k])) return items[k];
+  return items[0] || null;
+}
+function pickGroupThumb(items) {
+  /* Prefer character pack portrait thumbs (thumbs/<id>.png), then rendered rig
+     thumbs (thumbs/rig_*.png), then cutin thumbs. */
+  var i, t;
+  for (i = 0; i < items.length; i++) {
+    t = items[i].thumb;
+    if (t && /^thumbs\/\d+\.png$/.test(t)) return t;
+  }
+  for (i = 0; i < items.length; i++) {
+    t = items[i].thumb;
+    if (t && t.indexOf("thumbs/rig_") === 0) return t;
+  }
+  for (i = 0; i < items.length; i++) {
+    if (items[i].thumb) return items[i].thumb;
+  }
+  return null;
+}
+function buildGroups(data) {
+  var map = {};
+  GROUPS = [];
+  GROUP_BY_KEY = {};
+  GROUP_OF_SLUG = {};
+  data.forEach(function (r) {
+    var key = groupKeyOf(r);
+    var g = map[key];
+    if (!g) {
+      var m = key.match(/^id:(\d+)$/);
+      g = {
+        key: key,
+        id: m ? m[1] : (r.id && r.id !== "event" && r.id !== "god" ? String(r.id) : ""),
+        idNum: m ? parseInt(m[1], 10) : 0,
+        name: "",
+        role: "",
+        thumb: null,
+        items: [],
+        cats: {},
+        hasSkin: false,
+        searchText: ""
+      };
+      map[key] = g;
+      GROUPS.push(g);
+    }
+    g.items.push(r);
+    if (!g.name && r.name) g.name = r.name;
+    if (r.kind === "skin") g.hasSkin = true;
+    var c = itemCat(r);
+    g.cats[c] = (g.cats[c] || 0) + 1;
+    GROUP_OF_SLUG[r.kind + ":" + r.slug] = g;
+    GROUP_OF_SLUG[r.slug] = g;
+  });
+  GROUPS.forEach(function (g) {
+    g.items.sort(function (a, b) {
+      return assetRank(a) - assetRank(b) || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0);
+    });
+    if (g.key === "gacha:all") { g.name = "Gacha"; g.role = "Other"; }
+    if (!g.name) g.name = g.id ? ("ID " + g.id) : titleize(g.items[0].slug);
+    /* Determine group role: prefer explicit role from index.json, with clean fallback */
+    var roles = {};
+    g.items.forEach(function (x) { if (x.role) roles[x.role] = 1; });
+    if (g.key.indexOf("god:") === 0 || roles.God) g.role = "God";
+    else if (g.key.indexOf("npc:") === 0 || roles.NPC) g.role = "NPC";
+    else if (roles.Playable || g.cats.battle) g.role = "Playable";
+    else if (roles.Support) g.role = "Support";
+    else g.role = "Other";
+    g.thumb = pickGroupThumb(g.items);
+    var parts = [g.name, g.id, g.role];
+    g.items.forEach(function (x) {
+      parts.push(x.slug, x.kind, x.subtype || "", assetLabel(x));
+    });
+    g.searchText = parts.join(" ").toLowerCase();
+    GROUP_BY_KEY[g.key] = g;
+  });
+}
+function orderGroups(list) {
+  var c = list.slice();
+  if (sortMode === "playable_new") {
     c.sort(function (a, b) {
-      var an = (a.name || "").toLowerCase(), bn = (b.name || "").toLowerCase();
-      if (!an && bn) return 1;
-      if (an && !bn) return -1;
-      return an < bn ? -1 : an > bn ? 1 : (idNum(a) - idNum(b) || (a.slug < b.slug ? -1 : 1));
+      var ra = ROLE_ORDER[a.role] != null ? ROLE_ORDER[a.role] : 9;
+      var rb = ROLE_ORDER[b.role] != null ? ROLE_ORDER[b.role] : 9;
+      if (ra !== rb) return ra - rb;
+      if (a.idNum !== b.idNum) return b.idNum - a.idNum;
+      return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : a.name.toLowerCase() > b.name.toLowerCase() ? 1 : 0;
+    });
+  } else if (sortMode === "id_desc") {
+    c.sort(function (a, b) {
+      if (a.idNum !== b.idNum) return b.idNum - a.idNum;
+      return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+    });
+  } else if (sortMode === "id_asc") {
+    c.sort(function (a, b) {
+      var an = a.idNum || 1e12, bn = b.idNum || 1e12;
+      if (an !== bn) return an - bn;
+      return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
     });
   } else {
-    c.sort(function (a, b) { return idNum(a) - idNum(b) || (a.slug < b.slug ? -1 : 1); });
+    c.sort(function (a, b) {
+      var an = a.name.toLowerCase(), bn = b.name.toLowerCase();
+      var aId = an.indexOf("id ") === 0, bId = bn.indexOf("id ") === 0;
+      if (aId !== bId) return aId ? 1 : -1;
+      return an < bn ? -1 : an > bn ? 1 : (b.idNum - a.idNum);
+    });
   }
   return c;
 }
-function render() {
+function updateHeaderCounts() {
+  var rc = { all: GROUPS.length, Playable: 0, Support: 0, God: 0, NPC: 0, Other: 0 };
+  var sk = 0;
+  GROUPS.forEach(function (g) {
+    rc[g.role] = (rc[g.role] || 0) + 1;
+    if (g.hasSkin) sk++;
+  });
+  document.querySelectorAll(".chip[data-r]").forEach(function (el) {
+    var r = el.dataset.r;
+    var base = r === "all" ? "All" : r;
+    el.innerHTML = base + '<span class="cnt">' + (rc[r] || 0) + "</span>";
+  });
+  skinChip.innerHTML = 'Has Skin<span class="cnt">' + sk + "</span>";
+}
+function renderRoster() {
+  detailEl.hidden = true;
+  grid.hidden = false;
   var s = q.value.trim().toLowerCase();
-  var rows = orderRows(DATA.filter(function (r) {
-    if (kind !== "all" && r.kind !== kind) return false;
-    if (kind === "cutin" && sub !== "all" && r.subtype !== sub) return false;
-    if (role !== "all" && ROLE[r.name] !== role) return false;
-    return !s ||
-      String(r.id).indexOf(s) !== -1 ||
-      (r.name || "").toLowerCase().indexOf(s) !== -1 ||
-      (r.subtype || "").indexOf(s) !== -1 ||
-      r.slug.indexOf(s) !== -1;
+  var rows = orderGroups(GROUPS.filter(function (g) {
+    if (role !== "all" && g.role !== role) return false;
+    if (skinOnly && !g.hasSkin) return false;
+    return !s || g.searchText.indexOf(s) !== -1;
   }));
-  countEl.textContent = rows.length + " / " + DATA.length;
+  var totalItems = 0;
+  rows.forEach(function (g) { totalItems += g.items.length; });
+  countEl.textContent = rows.length + " / " + GROUPS.length + " chars \u00b7 " + totalItems + " assets";
   grid.innerHTML = "";
-  rows.forEach(function (r) {
+  if (!rows.length) {
+    grid.innerHTML = '<div class="empty">No matching characters.</div>';
+    return;
+  }
+  var frag = document.createDocumentFragment();
+  rows.forEach(function (g) {
     var a = document.createElement("a");
     a.className = "card";
-    a.href = href(r);
-    var face = r.thumb ? '<img loading="lazy" src="' + r.thumb + '" alt="">'
-                       : '<span class="letter">' + (String(r.id).replace(/\D/g, "").slice(-2) || "?") + "</span>";
-    var badgeSub = (r.subtype && r.subtype !== r.kind)
-      ? '<span class="badge">' + r.subtype + "</span>" : "";
-    a.innerHTML = '<div class="thumb">' + face + '</div>' +
-      '<div class="meta"><div class="nm">' + label(r) + '</div>' +
-      '<div class="sub"><span class="id">#' + (r.id || "-") + '</span>' +
-      '<span class="badge k-' + r.kind + '">' + r.kind + "</span>" + badgeSub + "</div></div>";
-    if (current && current.slug === r.slug && current.kind === r.kind) a.classList.add("sel");
+    a.href = "?char=" + encodeURIComponent(g.key);
+    var face = g.thumb ? '<img loading="lazy" src="' + g.thumb + '" alt="">'
+                       : '<span class="letter">' + esc((g.id.replace(/\D/g, "").slice(-2) || g.name.slice(0, 2) || "?")) + "</span>";
+    var pill = g.items.length > 1 ? '<span class="pill">' + g.items.length + "</span>" : "";
+    var skinTag = g.hasSkin ? '<span class="pill-skin">Skin</span>' : "";
+    var rCls = "r-" + g.role.toLowerCase();
+    a.innerHTML = '<div class="thumb">' + face + skinTag + pill + '</div>' +
+      '<div class="meta"><div class="nm">' + esc(g.name) + '</div>' +
+      '<div class="sub"><span class="id">' + (g.id ? "#" + esc(g.id) : "-") + '</span>' +
+      '<span class="badge ' + rCls + '">' + esc(g.role) + "</span></div></div>";
+    if (current && GROUP_OF_SLUG[current.kind + ":" + current.slug] === g) a.classList.add("sel");
     a.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
-      open(r);
+      openGroup(g, true);
     });
-    grid.appendChild(a);
+    frag.appendChild(a);
   });
+  grid.appendChild(frag);
 }
+function makeRigCard(r) {
+  var a = document.createElement("a");
+  a.className = "rcard";
+  a.href = href(r);
+  a.title = r.slug;
+  var face = r.thumb ? '<img loading="lazy" src="' + r.thumb + '" alt="">'
+                     : '<span class="letter" style="font-size:14px">' + esc((String(r.id).replace(/\D/g, "").slice(-2) || "?")) + "</span>";
+  var kLabel = r.kind;
+  a.innerHTML = '<div class="rthumb">' + face + '</div>' +
+    '<div class="rmeta"><div class="nm">' + esc(assetLabel(r)) + '</div>' +
+    '<div class="sub"><span class="badge k-' + esc(r.kind) + '">' + esc(kLabel) + '</span>' +
+    '<span class="id">' + esc(r.slug) + "</span></div></div>";
+  if (current && current.slug === r.slug && current.kind === r.kind) a.classList.add("sel");
+  a.addEventListener("click", function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (window.matchMedia("(max-width: 900px)").matches) return;
+    e.preventDefault();
+    openItem(r);
+  });
+  return a;
+}
+function makeAssetCard(r) {
+  var a = document.createElement("a");
+  a.className = "card";
+  a.href = href(r);
+  a.title = r.slug;
+  var face = r.thumb ? '<img loading="lazy" src="' + r.thumb + '" alt="">'
+                     : '<span class="letter">' + esc((String(r.id).replace(/\D/g, "").slice(-2) || "?")) + "</span>";
+  var kLabel = (r.kind === "cutin" && r.subtype === "art") ? "art" : (r.subtype && r.kind === "cutin" ? r.subtype : r.kind);
+  a.innerHTML = '<div class="thumb">' + face + '</div>' +
+    '<div class="meta"><div class="nm">' + esc(assetLabel(r)) + '</div>' +
+    '<div class="sub"><span class="id">' + esc(r.slug) + '</span>' +
+    '<span class="badge k-' + esc(r.kind) + '">' + esc(kLabel) + "</span></div></div>";
+  if (current && current.slug === r.slug && current.kind === r.kind) a.classList.add("sel");
+  a.addEventListener("click", function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (window.matchMedia("(max-width: 900px)").matches) return;   /* mobile: open full page */
+    e.preventDefault();
+    openItem(r);
+  });
+  return a;
+}
+function renderDetail() {
+  var g = selectedGroup;
+  if (!g) { renderRoster(); return; }
+  grid.hidden = true;
+  detailEl.hidden = false;
+
+  dAva.innerHTML = g.thumb ? '<img src="' + g.thumb + '" alt="">'
+                           : '<span class="letter" style="font-size:15px">' + esc(g.name.slice(0, 2)) + "</span>";
+  var rCls = "r-" + g.role.toLowerCase();
+  dName.innerHTML = esc(g.name) + ' <span class="badge ' + rCls + '">' + esc(g.role) + "</span>";
+  dSub.textContent = (g.id ? "#" + g.id + " \u00b7 " : "") + g.items.length + " related asset" + (g.items.length === 1 ? "" : "s");
+
+  var presentCats = Object.keys(g.cats).sort(function (a, b) {
+    return (CAT_ORDER[a] != null ? CAT_ORDER[a] : 99) - (CAT_ORDER[b] != null ? CAT_ORDER[b] : 99);
+  });
+  if (detailTab !== "all" && !g.cats[detailTab]) detailTab = "all";
+  dTabs.innerHTML = "";
+  if (presentCats.length > 1) {
+    var allChip = document.createElement("span");
+    allChip.className = "chip" + (detailTab === "all" ? " on" : "");
+    allChip.innerHTML = 'All<span class="cnt">' + g.items.length + "</span>";
+    allChip.addEventListener("click", function () { detailTab = "all"; renderDetail(); });
+    dTabs.appendChild(allChip);
+    presentCats.forEach(function (cat) {
+      var sp = document.createElement("span");
+      sp.className = "chip" + (detailTab === cat ? " on" : "");
+      sp.innerHTML = esc(CAT_TAB_LABELS[cat] || titleize(cat)) + '<span class="cnt">' + g.cats[cat] + "</span>";
+      sp.addEventListener("click", function () { detailTab = cat; renderDetail(); });
+      dTabs.appendChild(sp);
+    });
+    dTabs.style.display = "flex";
+  } else {
+    dTabs.style.display = "none";
+  }
+
+  var s = q.value.trim().toLowerCase();
+  var filtered = g.items.filter(function (r) {
+    if (detailTab !== "all" && itemCat(r) !== detailTab) return false;
+    if (!s) return true;
+    return r.slug.toLowerCase().indexOf(s) !== -1 ||
+           assetLabel(r).toLowerCase().indexOf(s) !== -1 ||
+           r.kind.indexOf(s) !== -1 ||
+           (r.subtype || "").indexOf(s) !== -1 ||
+           g.name.toLowerCase().indexOf(s) !== -1 ||
+           g.id.indexOf(s) !== -1;
+  });
+  countEl.textContent = filtered.length + " / " + g.items.length + " assets";
+  dBody.innerHTML = "";
+  if (!filtered.length) {
+    var emp = document.createElement("div");
+    emp.className = "empty";
+    emp.innerHTML = 'No assets in ' + esc(g.name) + ' match "' + esc(q.value.trim()) + '".<br>';
+    var btn = document.createElement("button");
+    btn.textContent = "Search all characters";
+    btn.addEventListener("click", function () { closeGroup(false); });
+    emp.appendChild(btn);
+    dBody.appendChild(emp);
+    return;
+  }
+
+  if (detailTab === "all" && presentCats.length > 1) {
+    var rigs = filtered.filter(isRig);
+    var media = filtered.filter(function (r) { return !isRig(r); });
+    if (rigs.length) {
+      var rsec = document.createElement("div");
+      rsec.className = "sec";
+      var rhd = document.createElement("h2");
+      rhd.className = "sec-hd";
+      rhd.textContent = "Live Rigs (" + rigs.length + ")";
+      rsec.appendChild(rhd);
+      var rg = document.createElement("div");
+      rg.className = "rig-grid";
+      rigs.forEach(function (r) { rg.appendChild(makeRigCard(r)); });
+      rsec.appendChild(rg);
+      dBody.appendChild(rsec);
+    }
+    presentCats.forEach(function (cat) {
+      var list = media.filter(function (r) { return itemCat(r) === cat; });
+      if (!list.length) return;
+      var sec = document.createElement("div");
+      sec.className = "sec";
+      var hd = document.createElement("h2");
+      hd.className = "sec-hd";
+      hd.textContent = (CAT_LABELS[cat] || titleize(cat)) + " (" + list.length + ")";
+      sec.appendChild(hd);
+      var sg = document.createElement("div");
+      sg.className = "sec-grid";
+      list.forEach(function (r) { sg.appendChild(makeAssetCard(r)); });
+      sec.appendChild(sg);
+      dBody.appendChild(sec);
+    });
+  } else {
+    var allRigs = filtered.every(isRig);
+    var sg2 = document.createElement("div");
+    sg2.className = allRigs ? "rig-grid" : "sec-grid";
+    filtered.forEach(function (r) { sg2.appendChild(allRigs ? makeRigCard(r) : makeAssetCard(r)); });
+    dBody.appendChild(sg2);
+  }
+}
+function render() {
+  if (selectedGroup) renderDetail();
+  else renderRoster();
+}
+function openGroup(g, autoPreview) {
+  if (!selectedGroup) rosterScroll = grid.scrollTop;
+  selectedGroup = g;
+  detailTab = "all";
+  dBody.scrollTop = 0;
+  if (autoPreview && !window.matchMedia("(max-width: 900px)").matches) {
+    var first = primaryItem(g);
+    if (first) openItem(first, true);
+  }
+  renderDetail();
+}
+function closeGroup(clearSearch) {
+  if (clearSearch) q.value = "";
+  selectedGroup = null;
+  detailTab = "all";
+  renderRoster();
+  grid.scrollTop = rosterScroll;
+}
+
 /* ---- animated-webp player (ImageDecoder + canvas): play/pause + seekable timeline ---- */
 var wp = { dec:null, starts:null, dur:0, idx:-1, t:0, playing:false, raf:0, last:0, gen:0 };
 
@@ -383,57 +815,67 @@ function openWp(slug) {
     if (g === wp.gen) sideBody.innerHTML = '<img src="' + url + '" alt="">';
   });
 }
-function open(r) {
+function openItem(r, skipRender) {
   current = r;
-  sideTitle.textContent = label(r) + (r.id ? "  #" + r.id : "");
+  var g = GROUP_OF_SLUG[r.kind + ":" + r.slug];
+  var gName = g ? g.name : (r.name || ("ID " + r.id));
+  sideTitle.textContent = gName + " \u00b7 " + assetLabel(r) + (g && g.id ? "  #" + g.id : "");
   stopWp();
   if (r.kind === "cutin" || r.kind === "gacha") {
     openWp(r.slug);
   } else {
     sideBody.innerHTML = '<iframe src="viewer.html?m=rigs/' + r.slug + '&embed=1&b=' + BUILD + '" allowfullscreen></iframe>';
   }
-  render();
+  if (!skipRender) render();
 }
 function clearSide() {
   current = null;
   stopWp();
   sideTitle.textContent = "Preview";
-  sideBody.innerHTML = '<div id="sideHint">Select an item to preview</div>';
+  sideBody.innerHTML = '<div id="sideHint">Select a character to browse assets &amp; preview</div>';
   render();
 }
+
 document.getElementById("sideClose").addEventListener("click", clearSide);
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") clearSide(); });
-document.querySelectorAll(".chip[data-k]").forEach(function (c) {
-  c.addEventListener("click", function () {
-    document.querySelectorAll(".chip[data-k]").forEach(function (x) { x.classList.remove("on"); });
-    c.classList.add("on");
-    kind = c.dataset.k;
-    subrow.classList.toggle("show", kind === "cutin");
-    render();
-  });
+document.getElementById("backBtn").addEventListener("click", function () { closeGroup(false); });
+document.getElementById("homeBtn").addEventListener("click", function () {
+  role = "all"; skinOnly = false; q.value = "";
+  document.querySelectorAll(".chip[data-r]").forEach(function (x) { x.classList.toggle("on", x.dataset.r === "all"); });
+  skinChip.classList.remove("on");
+  closeGroup(false);
 });
-document.querySelectorAll(".chip[data-s]").forEach(function (c) {
-  c.addEventListener("click", function () {
-    document.querySelectorAll(".chip[data-s]").forEach(function (x) { x.classList.remove("on"); });
-    c.classList.add("on");
-    sub = c.dataset.s;
-    render();
-  });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    if (current) clearSide();
+    else if (selectedGroup) closeGroup(false);
+  } else if (e.key === "Backspace" && selectedGroup && document.activeElement !== q) {
+    e.preventDefault();
+    closeGroup(false);
+  }
 });
 document.querySelectorAll(".chip[data-r]").forEach(function (c) {
   c.addEventListener("click", function () {
     document.querySelectorAll(".chip[data-r]").forEach(function (x) { x.classList.remove("on"); });
     c.classList.add("on");
     role = c.dataset.r;
-    render();
+    selectedGroup = null;
+    renderRoster();
   });
+});
+skinChip.addEventListener("click", function () {
+  skinOnly = !skinOnly;
+  skinChip.classList.toggle("on", skinOnly);
+  selectedGroup = null;
+  renderRoster();
 });
 sortEl.addEventListener("change", function () {
   sortMode = sortEl.value;
-  localStorage.setItem("czn_sort", sortMode);
-  render();
+  localStorage.setItem("czn_sort_v2", sortMode);
+  if (selectedGroup) selectedGroup = null;
+  renderRoster();
 });
 q.addEventListener("input", render);
+
 /* Same background color as the viewer's picker (set inside the iframe, mirrored
    here through localStorage + the storage event) so cut-ins / art / rigs all
    sit on the color you picked - e.g. green for keying. */
@@ -442,18 +884,32 @@ function applyBgVar() {
 }
 applyBgVar();
 window.addEventListener("storage", function (e) { if (e.key === "czn_bg") applyBgVar(); });
+
 fetch("index.json").then(function (r) { return r.json(); }).then(function (j) {
   DATA = (j.rigs || []).concat(j.cutins || []);
-  render();
+  buildGroups(DATA);
+  updateHeaderCounts();
   var p = new URLSearchParams(location.search);
-  var m = p.get("m"), c = p.get("c");
+  var m = p.get("m"), c = p.get("c"), ch = p.get("char");
   if (m) {
     var rig = DATA.find(function (r) { return "rigs/" + r.slug === m; });
-    if (rig) open(rig);
+    if (rig) {
+      var rg = GROUP_OF_SLUG[rig.kind + ":" + rig.slug];
+      if (rg) selectedGroup = rg;
+      openItem(rig, true);
+    }
   } else if (c) {
     var cut = DATA.find(function (r) { return r.slug === c && (r.kind === "cutin" || r.kind === "gacha"); });
-    if (cut) open(cut);
+    if (cut) {
+      var cg = GROUP_OF_SLUG[cut.kind + ":" + cut.slug];
+      if (cg) selectedGroup = cg;
+      openItem(cut, true);
+    }
+  } else if (ch && GROUP_BY_KEY[ch]) {
+    openGroup(GROUP_BY_KEY[ch], true);
+    return;
   }
+  render();
 });
 </script>
 </body>
