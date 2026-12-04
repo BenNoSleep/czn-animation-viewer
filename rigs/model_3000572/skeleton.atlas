@@ -1,0 +1,20 @@
+
+3000572.webp
+size: 116,216
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+shadow
+  rotate: false
+  xy: 2, 2
+  size: 111, 39
+  orig: 111, 39
+  offset: 0, 0
+  index: -1
+tycoon_trash_b
+  rotate: false
+  xy: 2, 43
+  size: 112, 170
+  orig: 112, 170
+  offset: 0, 0
+  index: -1

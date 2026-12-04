@@ -1,0 +1,20 @@
+
+3000571.webp
+size: 148,192
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+prop_trash_a
+  rotate: false
+  xy: 2, 37
+  size: 143, 152
+  orig: 143, 152
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 2, 2
+  size: 140, 33
+  orig: 140, 33
+  offset: 0, 0
+  index: -1

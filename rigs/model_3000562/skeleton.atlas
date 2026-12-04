@@ -1,0 +1,391 @@
+
+3000562.webp
+size: 932,152
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm1
+  rotate: false
+  xy: 876, 102
+  size: 26, 27
+  orig: 41, 43
+  offset: 7, 9
+  index: -1
+arm2
+  rotate: false
+  xy: 786, 5
+  size: 38, 38
+  orig: 52, 53
+  offset: 7, 8
+  index: -1
+arm2_2
+  rotate: false
+  xy: 764, 96
+  size: 42, 53
+  orig: 58, 69
+  offset: 8, 9
+  index: -1
+arm3
+  rotate: true
+  xy: 720, 94
+  size: 53, 49
+  orig: 68, 65
+  offset: 7, 8
+  index: -1
+arm3_2
+  rotate: false
+  xy: 203, 10
+  size: 45, 54
+  orig: 60, 68
+  offset: 8, 7
+  index: -1
+arm4
+  rotate: true
+  xy: 399, 7
+  size: 33, 67
+  orig: 46, 91
+  offset: 6, 16
+  index: -1
+arm5
+  rotate: true
+  xy: 540, 8
+  size: 27, 69
+  orig: 40, 84
+  offset: 7, 7
+  index: -1
+body1
+  rotate: 180
+  xy: 213, 63
+  size: 64, 85
+  orig: 80, 101
+  offset: 7, 8
+  index: -1
+cloth1
+  rotate: 270
+  xy: 607, 18
+  size: 55, 124
+  orig: 69, 138
+  offset: 7, 7
+  index: -1
+cloth2
+  rotate: false
+  xy: 667, 26
+  size: 68, 122
+  orig: 81, 136
+  offset: 5, 7
+  index: -1
+cloth3
+  rotate: false
+  xy: 903, 99
+  size: 17, 28
+  orig: 33, 43
+  offset: 7, 8
+  index: -1
+cloth3_2
+  rotate: false
+  xy: 912, 43
+  size: 16, 19
+  orig: 33, 35
+  offset: 8, 8
+  index: -1
+cloth4l
+  rotate: true
+  xy: 403, 42
+  size: 106, 129
+  orig: 118, 146
+  offset: 6, 9
+  index: -1
+cloth4r
+  rotate: true
+  xy: 565, 57
+  size: 91, 131
+  orig: 106, 147
+  offset: 8, 8
+  index: -1
+ear1
+  rotate: 270
+  xy: 890, 68
+  size: 33, 24
+  orig: 49, 38
+  offset: 8, 8
+  index: -1
+ear2
+  rotate: true
+  xy: 891, 37
+  size: 28, 23
+  orig: 44, 36
+  offset: 8, 8
+  index: -1
+eye_1
+  rotate: false
+  xy: 365, 6
+  size: 41, 13
+  orig: 55, 29
+  offset: 8, 8
+  index: -1
+eye_2
+  rotate: false
+  xy: 666, 6
+  size: 40, 12
+  orig: 55, 28
+  offset: 8, 8
+  index: -1
+eye_bk_1
+  rotate: true
+  xy: 879, 40
+  size: 52, 15
+  orig: 64, 30
+  offset: 8, 8
+  index: -1
+eye_bk_2
+  rotate: true
+  xy: 2, 83
+  size: 52, 14
+  orig: 65, 30
+  offset: 6, 8
+  index: -1
+face1
+  rotate: false
+  xy: 495, 4
+  size: 48, 8
+  orig: 61, 24
+  offset: 7, 8
+  index: -1
+face2
+  rotate: true
+  xy: 828, 85
+  size: 59, 17
+  orig: 75, 34
+  offset: 8, 8
+  index: -1
+foot_1
+  rotate: 180
+  xy: 467, 3
+  size: 26, 33
+  orig: 42, 47
+  offset: 8, 8
+  index: -1
+foot_2
+  rotate: true
+  xy: 885, 126
+  size: 21, 25
+  orig: 37, 41
+  offset: 8, 8
+  index: -1
+hair1
+  rotate: 180
+  xy: 299, 6
+  size: 66, 51
+  orig: 80, 66
+  offset: 8, 7
+  index: -1
+hair10
+  rotate: 270
+  xy: 2, 9
+  size: 75, 45
+  orig: 91, 61
+  offset: 8, 8
+  index: -1
+hair2
+  rotate: false
+  xy: 734, 11
+  size: 33, 88
+  orig: 47, 104
+  offset: 7, 8
+  index: -1
+hair3
+  rotate: false
+  xy: 250, 6
+  size: 69, 65
+  orig: 85, 84
+  offset: 8, 11
+  index: -1
+hair3_2
+  rotate: 270
+  xy: 138, 5
+  size: 34, 64
+  orig: 48, 80
+  offset: 8, 8
+  index: -1
+hair4
+  rotate: 180
+  xy: 755, 7
+  size: 45, 69
+  orig: 60, 85
+  offset: 8, 8
+  index: -1
+hair5
+  rotate: true
+  xy: 896, 16
+  size: 27, 19
+  orig: 41, 34
+  offset: 8, 8
+  index: -1
+hair6
+  rotate: 270
+  xy: 908, 79
+  size: 20, 21
+  orig: 35, 35
+  offset: 7, 6
+  index: -1
+hair7
+  rotate: false
+  xy: 25, 49
+  size: 13, 15
+  orig: 29, 31
+  offset: 8, 8
+  index: -1
+hair8
+  rotate: 180
+  xy: 459, 14
+  size: 83, 53
+  orig: 100, 71
+  offset: 9, 11
+  index: -1
+hand1
+  rotate: 270
+  xy: 868, 8
+  size: 32, 27
+  orig: 47, 42
+  offset: 7, 7
+  index: -1
+hand1_2
+  rotate: 180
+  xy: 853, 38
+  size: 26, 39
+  orig: 42, 53
+  offset: 8, 6
+  index: -1
+hand2
+  rotate: false
+  xy: 240, 4
+  size: 30, 39
+  orig: 45, 53
+  offset: 7, 8
+  index: -1
+hand2_2
+  rotate: true
+  xy: 845, 118
+  size: 30, 39
+  orig: 44, 53
+  offset: 7, 8
+  index: -1
+handcuffs
+  rotate: true
+  xy: 791, 49
+  size: 47, 33
+  orig: 63, 48
+  offset: 8, 8
+  index: -1
+hari9
+  rotate: false
+  xy: 822, 17
+  size: 27, 67
+  orig: 42, 82
+  offset: 7, 8
+  index: -1
+head
+  rotate: false
+  xy: 269, 57
+  size: 69, 76
+  orig: 82, 90
+  offset: 5, 7
+  index: -1
+head_shadow
+  rotate: false
+  xy: 334, 24
+  size: 69, 76
+  orig: 82, 90
+  offset: 5, 7
+  index: -1
+head_shadow2
+  rotate: 270
+  xy: 379, 80
+  size: 69, 76
+  orig: 82, 90
+  offset: 5, 7
+  index: -1
+horn1
+  rotate: false
+  xy: 843, 68
+  size: 33, 46
+  orig: 48, 59
+  offset: 7, 8
+  index: -1
+horn2
+  rotate: 180
+  xy: 522, 35
+  size: 83, 86
+  orig: 106, 106
+  offset: 15, 12
+  index: -1
+horn3
+  rotate: 180
+  xy: 610, 5
+  size: 55, 27
+  orig: 71, 44
+  offset: 8, 9
+  index: -1
+horn34
+  rotate: true
+  xy: 824, 4
+  size: 33, 45
+  orig: 48, 59
+  offset: 8, 8
+  index: -1
+horn5
+  rotate: 180
+  xy: 85, 4
+  size: 52, 25
+  orig: 65, 41
+  offset: 7, 8
+  index: -1
+leg
+  rotate: 270
+  xy: 140, 29
+  size: 91, 76
+  orig: 105, 90
+  offset: 6, 6
+  index: -1
+manto
+  rotate: false
+  xy: 2, 23
+  size: 164, 126
+  orig: 172, 141
+  offset: 6, 7
+  index: -1
+mouth
+  rotate: false
+  xy: 17, 92
+  size: 10, 5
+  orig: 26, 21
+  offset: 8, 8
+  index: -1
+neck
+  rotate: false
+  xy: 48, 5
+  size: 24, 18
+  orig: 40, 34
+  offset: 8, 8
+  index: -1
+nose1
+  rotate: false
+  xy: 17, 102
+  size: 7, 8
+  orig: 23, 24
+  offset: 8, 8
+  index: -1
+sweat1
+  rotate: false
+  xy: 73, 5
+  size: 11, 18
+  orig: 34, 42
+  offset: 11, 12
+  index: -1
+sweat2
+  rotate: false
+  xy: 2, 11
+  size: 14, 19
+  orig: 48, 52
+  offset: 16, 16
+  index: -1

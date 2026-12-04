@@ -25,6 +25,12 @@
 /rigs/30117_01/skeleton.json
   Content-Encoding: gzip
 
+/rigs/30136_01/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/30138_01/skeleton.json
+  Content-Encoding: gzip
+
 /rigs/god_caligo/skeleton.json
   Content-Encoding: gzip
 
@@ -152,6 +158,12 @@
   Content-Encoding: gzip
 
 /rigs/liveevent_30134/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/liveevent_30136/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/liveevent_30138/skeleton.json
   Content-Encoding: gzip
 
 /rigs/model_1001002/skeleton.json
@@ -1249,6 +1261,12 @@
 /rigs/model_3000533/skeleton.json
   Content-Encoding: gzip
 
+/rigs/model_3000534/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/model_3000535/skeleton.json
+  Content-Encoding: gzip
+
 /rigs/model_3000543/skeleton.json
   Content-Encoding: gzip
 
@@ -1270,7 +1288,16 @@
 /rigs/model_3000561/skeleton.json
   Content-Encoding: gzip
 
+/rigs/model_3000569/skeleton.json
+  Content-Encoding: gzip
+
 /rigs/model_3000574/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/model_3000577/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/model_3000578/skeleton.json
   Content-Encoding: gzip
 
 /rigs/model_30036/skeleton.json
@@ -1403,6 +1430,24 @@
   Content-Encoding: gzip
 
 /rigs/model_30135/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/model_30136/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/model_30136_battle_ready/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/model_30137/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/model_30138/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/model_30138_battle_ready/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/model_30139/skeleton.json
   Content-Encoding: gzip
 
 /rigs/npc_uk_alice/skeleton.json
@@ -1654,8 +1699,20 @@
 /rigs/portrait_30136/skeleton.json
   Content-Encoding: gzip
 
+/rigs/portrait_30136_01/skeleton.json
+  Content-Encoding: gzip
+
 /rigs/portrait_30138/skeleton.json
   Content-Encoding: gzip
 
+/rigs/portrait_30138_01/skeleton.json
+  Content-Encoding: gzip
+
 /rigs/portrait_30154/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/portrait_30155/skeleton.json
+  Content-Encoding: gzip
+
+/rigs/portrait_30158/skeleton.json
   Content-Encoding: gzip

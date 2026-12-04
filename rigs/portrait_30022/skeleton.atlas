@@ -1,0 +1,62 @@
+
+30022.webp
+size: 744,1188
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+30022_1
+  rotate: false
+  xy: 578, 288
+  size: 163, 558
+  orig: 1355, 1884
+  offset: 693, 879
+  index: -1
+30022_2
+  rotate: true
+  xy: 455, 84
+  size: 210, 267
+  orig: 1355, 1884
+  offset: 556, 1388
+  index: -1
+30022_3
+  rotate: true
+  xy: 212, 3
+  size: 225, 241
+  orig: 1355, 1884
+  offset: 551, 1381
+  index: -1
+30022_4
+  rotate: false
+  xy: 2, 447
+  size: 385, 739
+  orig: 1355, 1884
+  offset: 442, 741
+  index: -1
+30022_5
+  rotate: 270
+  xy: 2, 268
+  size: 253, 281
+  orig: 1355, 1884
+  offset: 583, 1387
+  index: -1
+30022_6
+  rotate: true
+  xy: 86, 155
+  size: 235, 492
+  orig: 1355, 1884
+  offset: 370, 859
+  index: -1
+30022_7
+  rotate: false
+  xy: 484, 403
+  size: 171, 783
+  orig: 1355, 1884
+  offset: 489, 91
+  index: -1
+30022_8
+  rotate: false
+  xy: 361, 388
+  size: 171, 798
+  orig: 1355, 1884
+  offset: 653, 84
+  index: -1
